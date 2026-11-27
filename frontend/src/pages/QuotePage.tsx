@@ -128,7 +128,7 @@ export function QuotePage() {
           </CardContent>
         </Card>
 
-        <Box id="dica-imei" sx={{ mt: 3, p: 3, bgcolor: '#ffe9f2', borderRadius: 4 }}>
+        <Box id="dica-imei" sx={{ mt: 3, p: 3, bgcolor: '#ffe9f2', borderRadius: '24px' }}>
           <Typography sx={{ fontWeight: 600 }}>Como descobrir o IMEI?</Typography>
           <Typography variant="body2" color="text.secondary">
             Abra o discador, digite <strong>*#06#</strong> e o número aparece na tela. Também está em Configurações ›

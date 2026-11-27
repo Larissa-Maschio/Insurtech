@@ -93,9 +93,25 @@ export function CheckoutPage() {
               <Typography variant="h5" component="h3">
                 Coberturas
               </Typography>
+              <Stack spacing={1.5} sx={{ display: { xs: 'flex', sm: 'none' }, mt: 2 }}>
+                {plan.coverages.map((c) => (
+                  <Box key={c.code} sx={{ p: 2, border: 1, borderColor: 'divider', borderRadius: 2 }}>
+                    <Typography fontWeight={700}>{c.name}</Typography>
+                    <Typography variant="body2" color="text.secondary" sx={{ mt: 1 }}>
+                      Franquia
+                    </Typography>
+                    <Typography>{formatBRL(c.deductibleCents)}</Typography>
+                    <Typography variant="body2" color="text.secondary" sx={{ mt: 1 }}>
+                      Carência
+                    </Typography>
+                    <Typography>{c.gracePeriodDays} dias</Typography>
+                  </Box>
+                ))}
+              </Stack>
               <Box
                 component="table"
                 sx={{
+                  display: { xs: 'none', sm: 'table' },
                   width: '100%',
                   mt: 1,
                   borderCollapse: 'collapse',

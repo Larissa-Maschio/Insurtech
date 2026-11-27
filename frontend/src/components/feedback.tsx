@@ -53,7 +53,7 @@ export function EmptyState({
   action?: ReactNode
 }) {
   return (
-    <Paper variant="outlined" sx={{ p: { xs: 4, md: 6 }, textAlign: 'center', borderRadius: 5, bgcolor: '#fff' }}>
+    <Paper variant="outlined" sx={{ p: { xs: 4, md: 6 }, textAlign: 'center', borderRadius: '28px', bgcolor: '#fff' }}>
       <InboxOutlinedIcon sx={{ fontSize: 48, color: 'text.disabled' }} aria-hidden />
       <Typography variant="h5" sx={{ mt: 1 }}>
         {title}

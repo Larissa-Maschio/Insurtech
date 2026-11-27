@@ -28,13 +28,21 @@ export function MethodPicker({ value, onChange }: { value: PaymentMethod; onChan
       aria-label="Forma de pagamento"
       fullWidth
       color="primary"
+      sx={{
+        '& .MuiToggleButton-root': {
+          minWidth: 0,
+          gap: 0.5,
+          px: { xs: 0.5, sm: 2 },
+          fontSize: { xs: '0.75rem', sm: '0.875rem' },
+        },
+      }}
     >
       <ToggleButton value="PIX" aria-label="Pix">
-        <PixIcon sx={{ mr: 1 }} />
+        <PixIcon sx={{ fontSize: { xs: 18, sm: 24 } }} />
         Pix
       </ToggleButton>
       <ToggleButton value="CARTAO" aria-label="Cartão de crédito">
-        <CardIcon sx={{ mr: 1 }} />
+        <CardIcon sx={{ fontSize: { xs: 18, sm: 24 } }} />
         Cartão de crédito
       </ToggleButton>
     </ToggleButtonGroup>

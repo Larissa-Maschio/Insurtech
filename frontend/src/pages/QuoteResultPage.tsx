@@ -42,7 +42,7 @@ export function QuoteResultPage() {
         sx={{
           bgcolor: '#39244f',
           color: 'white',
-          borderRadius: 5,
+          borderRadius: '28px',
           p: { xs: 3, md: 5 },
           backgroundImage: 'radial-gradient(circle at 92% 10%, rgba(243,106,165,.4), transparent 38%)',
         }}
@@ -86,8 +86,16 @@ export function QuoteResultPage() {
               }}
             >
               <CardContent sx={{ flexGrow: 1 }}>
-                <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                  <Typography variant="h4" component="h2">
+                <Box
+                  sx={{
+                    display: 'flex',
+                    flexWrap: 'wrap',
+                    gap: 1,
+                    justifyContent: 'space-between',
+                    alignItems: 'center',
+                  }}
+                >
+                  <Typography variant="h4" component="h2" sx={{ minWidth: 0, overflowWrap: 'anywhere' }}>
                     {p.name}
                   </Typography>
                   {p.code === 'INTERMEDIARIO' && <Chip label="Recomendado" color="primary" size="small" />}

@@ -180,7 +180,27 @@ export function PolicyDetailPage() {
               <Typography variant="h4" component="h2">
                 Coberturas
               </Typography>
-              <TableContainer>
+              <Stack spacing={1.5} sx={{ display: { xs: 'flex', sm: 'none' }, mt: 2 }}>
+                {p.coverages.map((c) => (
+                  <Box key={c.code} sx={{ p: 2, border: 1, borderColor: 'divider', borderRadius: 2 }}>
+                    <Typography fontWeight={700}>{c.name}</Typography>
+                    <Typography variant="body2" color="text.secondary" sx={{ mt: 1 }}>
+                      Franquia
+                    </Typography>
+                    <Typography>{formatBRL(c.deductibleCents)}</Typography>
+                    <Typography variant="body2" color="text.secondary">
+                      {formatPercent(c.deductibleBps)} de {formatBRL(p.device.valueCents)}
+                    </Typography>
+                    <Typography variant="body2" color="text.secondary" sx={{ mt: 1 }}>
+                      Pode acionar a partir de
+                    </Typography>
+                    <Typography>
+                      {c.graceEndsAt ? formatDate(c.graceEndsAt) : `${c.gracePeriodDays} dias após a ativação`}
+                    </Typography>
+                  </Box>
+                ))}
+              </Stack>
+              <TableContainer sx={{ display: { xs: 'none', sm: 'block' } }}>
                 <Table size="small" aria-label="Coberturas da apólice">
                   <TableHead>
                     <TableRow>
@@ -235,33 +255,52 @@ export function PolicyDetailPage() {
                     Nenhum pagamento ainda.
                   </Typography>
                 ) : (
-                  <TableContainer>
-                    <Table size="small" aria-label="Pagamentos">
-                      <TableHead>
-                        <TableRow>
-                          <TableCell>Data</TableCell>
-                          <TableCell>Referência</TableCell>
-                          <TableCell>Valor</TableCell>
-                          <TableCell>Status</TableCell>
-                        </TableRow>
-                      </TableHead>
-                      <TableBody>
-                        {sub.payments.map((pay) => (
-                          <TableRow key={pay.id}>
-                            <TableCell>{formatDate(pay.paidAt ?? pay.createdAt)}</TableCell>
-                            <TableCell>
-                              Mensalidade {pay.cycle} · {METHOD_LABEL[pay.method]}
-                              {pay.attempt > 1 ? ` (tentativa ${pay.attempt})` : ''}
-                            </TableCell>
-                            <TableCell>{formatBRL(pay.amountCents)}</TableCell>
-                            <TableCell>
-                              <StatusChip value={PAYMENT_STATUS[pay.status]} />
-                            </TableCell>
+                  <>
+                    <Stack spacing={1.5} sx={{ display: { xs: 'flex', sm: 'none' }, mt: 2 }}>
+                      {sub.payments.map((pay) => (
+                        <Box key={pay.id} sx={{ p: 2, border: 1, borderColor: 'divider', borderRadius: 2 }}>
+                          <Box sx={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', gap: 1 }}>
+                            <Typography fontWeight={700}>{formatBRL(pay.amountCents)}</Typography>
+                            <StatusChip value={PAYMENT_STATUS[pay.status]} />
+                          </Box>
+                          <Typography sx={{ mt: 1 }}>
+                            Mensalidade {pay.cycle} · {METHOD_LABEL[pay.method]}
+                            {pay.attempt > 1 ? ` (tentativa ${pay.attempt})` : ''}
+                          </Typography>
+                          <Typography variant="body2" color="text.secondary">
+                            {formatDate(pay.paidAt ?? pay.createdAt)}
+                          </Typography>
+                        </Box>
+                      ))}
+                    </Stack>
+                    <TableContainer sx={{ display: { xs: 'none', sm: 'block' } }}>
+                      <Table size="small" aria-label="Pagamentos">
+                        <TableHead>
+                          <TableRow>
+                            <TableCell>Data</TableCell>
+                            <TableCell>Referência</TableCell>
+                            <TableCell>Valor</TableCell>
+                            <TableCell>Status</TableCell>
                           </TableRow>
-                        ))}
-                      </TableBody>
-                    </Table>
-                  </TableContainer>
+                        </TableHead>
+                        <TableBody>
+                          {sub.payments.map((pay) => (
+                            <TableRow key={pay.id}>
+                              <TableCell>{formatDate(pay.paidAt ?? pay.createdAt)}</TableCell>
+                              <TableCell>
+                                Mensalidade {pay.cycle} · {METHOD_LABEL[pay.method]}
+                                {pay.attempt > 1 ? ` (tentativa ${pay.attempt})` : ''}
+                              </TableCell>
+                              <TableCell>{formatBRL(pay.amountCents)}</TableCell>
+                              <TableCell>
+                                <StatusChip value={PAYMENT_STATUS[pay.status]} />
+                              </TableCell>
+                            </TableRow>
+                          ))}
+                        </TableBody>
+                      </Table>
+                    </TableContainer>
+                  </>
                 )}
               </CardContent>
             </Card>

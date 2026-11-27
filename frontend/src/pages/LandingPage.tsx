@@ -327,8 +327,16 @@ export function LandingPage() {
                     }}
                   >
                     <CardContent sx={{ p: 3.5, display: 'flex', flexDirection: 'column', flexGrow: 1 }}>
-                      <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                        <Typography variant="h4" component="h3">
+                      <Box
+                        sx={{
+                          display: 'flex',
+                          flexWrap: 'wrap',
+                          gap: 1,
+                          justifyContent: 'space-between',
+                          alignItems: 'center',
+                        }}
+                      >
+                        <Typography variant="h4" component="h3" sx={{ minWidth: 0, overflowWrap: 'anywhere' }}>
                           {p.name}
                         </Typography>
                         {p.code === 'INTERMEDIARIO' && <Chip label="Mais escolhido" color="primary" size="small" />}

@@ -46,7 +46,7 @@ export function AdminLayout() {
         sx={{
           bgcolor: '#39244f',
           color: 'white',
-          borderRadius: 5,
+          borderRadius: '28px',
           px: { xs: 3, md: 5 },
           py: { xs: 4, md: 5 },
           mb: 4,
@@ -61,7 +61,24 @@ export function AdminLayout() {
         </Typography>
         <Typography sx={{ color: '#eadbea', mt: 1 }}>Acompanhe solicitações e cuide de cada cliente.</Typography>
       </Box>
-      <Box sx={{ borderBottom: 1, borderColor: 'divider', mb: 4 }}>
+      <Box
+        component="nav"
+        aria-label="Painel do atendente"
+        sx={{ display: { xs: 'grid', sm: 'none' }, gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 1, mb: 4 }}
+      >
+        {TABS.map((t) => (
+          <Button
+            key={t.to}
+            component={RouterLink}
+            to={t.to}
+            variant={pathname.startsWith(t.to) ? 'contained' : 'outlined'}
+            sx={{ minWidth: 0, borderRadius: '12px', px: 1, fontSize: '.78rem', lineHeight: 1.2 }}
+          >
+            {t.label}
+          </Button>
+        ))}
+      </Box>
+      <Box sx={{ display: { xs: 'none', sm: 'block' }, borderBottom: 1, borderColor: 'divider', mb: 4 }}>
         <Tabs
           value={current === -1 ? false : current}
           variant="scrollable"
@@ -375,20 +392,27 @@ export function AdminDevToolsPage() {
                 Data simulada: <strong>{formatDateTime(clock.data?.now)}</strong> ({clock.data?.offsetDays ?? 0} dias à
                 frente)
               </Typography>
-              <Stack direction="row" spacing={1} sx={{ mt: 2 }}>
+              <Box sx={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 1.5, mt: 2 }}>
                 <TextField
                   type="number"
                   size="small"
                   label="Dias"
                   value={days}
                   onChange={(e) => setDays(Math.max(1, Math.min(120, Number(e.target.value))))}
-                  sx={{ width: 100 }}
+                  sx={{ width: { xs: '100%', sm: 100 } }}
                 />
-                <Button variant="contained" onClick={() => advance.mutate()} disabled={advance.isPending}>
+                <Button
+                  variant="contained"
+                  onClick={() => advance.mutate()}
+                  disabled={advance.isPending}
+                  sx={{ width: { xs: '100%', sm: 'auto' } }}
+                >
                   Avançar e rodar cobranças
                 </Button>
-                <Button onClick={() => reset.mutate()}>Voltar ao hoje</Button>
-              </Stack>
+                <Button onClick={() => reset.mutate()} sx={{ width: { xs: '100%', sm: 'auto' } }}>
+                  Voltar ao hoje
+                </Button>
+              </Box>
               {advance.data && (
                 <Alert severity="success" sx={{ mt: 2 }}>
                   Resultado: {JSON.stringify(advance.data.totals)}
