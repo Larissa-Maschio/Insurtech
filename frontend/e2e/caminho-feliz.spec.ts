@@ -59,7 +59,7 @@ test('caminho feliz: cotar, contratar, acionar e concluir o sinistro', async ({ 
 
   // 1. Landing → cotação
   await page.goto('/')
-  await expect(page.getByRole('heading', { level: 1 })).toContainText('Seu celular protegido')
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('Seu celular vive com você.')
   await expect(page.getByTestId('health')).toContainText('Sistema online')
   await expect(page.getByRole('heading', { name: 'Premium' })).toBeVisible()
   await page.getByRole('link', { name: 'Faça sua cotação' }).first().click()
