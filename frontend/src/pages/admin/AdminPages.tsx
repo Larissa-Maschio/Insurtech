@@ -41,9 +41,27 @@ export function AdminLayout() {
   const { pathname } = useLocation()
   const current = TABS.findIndex((t) => pathname.startsWith(t.to))
   return (
-    <Container maxWidth="lg" sx={{ py: 4 }}>
-      <Typography color="text.secondary">Painel do atendente</Typography>
-      <Box sx={{ borderBottom: 1, borderColor: 'divider', mb: 3 }}>
+    <Container maxWidth="lg" sx={{ py: { xs: 4, md: 6 } }}>
+      <Box
+        sx={{
+          bgcolor: '#39244f',
+          color: 'white',
+          borderRadius: 5,
+          px: { xs: 3, md: 5 },
+          py: { xs: 4, md: 5 },
+          mb: 4,
+          backgroundImage: 'radial-gradient(circle at 90% 10%, rgba(243,106,165,.34), transparent 40%)',
+        }}
+      >
+        <Typography sx={{ color: '#f7bad5', fontWeight: 800, fontSize: '.8rem', letterSpacing: '.1em' }}>
+          ATENDIMENTO
+        </Typography>
+        <Typography variant="h3" sx={{ mt: 1 }}>
+          Painel do atendente
+        </Typography>
+        <Typography sx={{ color: '#eadbea', mt: 1 }}>Acompanhe solicitações e cuide de cada cliente.</Typography>
+      </Box>
+      <Box sx={{ borderBottom: 1, borderColor: 'divider', mb: 4 }}>
         <Tabs
           value={current === -1 ? false : current}
           variant="scrollable"

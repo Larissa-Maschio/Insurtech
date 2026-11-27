@@ -37,14 +37,27 @@ export function QuoteResultPage() {
 
   const q = quote.data
   return (
-    <Container maxWidth="lg" sx={{ py: 6 }}>
-      <Typography variant="h2" component="h1">
-        Planos para o seu {q.brand} {q.model}
-      </Typography>
-      <Typography color="text.secondary" sx={{ mt: 1 }}>
-        IMEI {q.imei} · valor de referência {formatBRL(q.deviceValueCents)} · cotação válida até{' '}
-        {formatDate(q.expiresAt)}
-      </Typography>
+    <Container maxWidth="lg" sx={{ py: { xs: 5, md: 8 } }}>
+      <Box
+        sx={{
+          bgcolor: '#39244f',
+          color: 'white',
+          borderRadius: 5,
+          p: { xs: 3, md: 5 },
+          backgroundImage: 'radial-gradient(circle at 92% 10%, rgba(243,106,165,.4), transparent 38%)',
+        }}
+      >
+        <Typography sx={{ color: '#f7bad5', fontWeight: 800, fontSize: '.8rem', letterSpacing: '.1em' }}>
+          SUA COTAÇÃO
+        </Typography>
+        <Typography variant="h2" component="h1" sx={{ mt: 1 }}>
+          Planos para o seu {q.brand} {q.model}
+        </Typography>
+        <Typography sx={{ mt: 2, color: '#eadbea' }}>
+          IMEI {q.imei} · valor de referência {formatBRL(q.deviceValueCents)} · cotação válida até{' '}
+          {formatDate(q.expiresAt)}
+        </Typography>
+      </Box>
 
       {q.expired && (
         <Alert
@@ -60,7 +73,7 @@ export function QuoteResultPage() {
         </Alert>
       )}
 
-      <Grid container spacing={3} sx={{ mt: 2 }}>
+      <Grid container spacing={3} sx={{ mt: 4 }}>
         {q.plans.map((p) => (
           <Grid key={p.id} size={{ xs: 12, md: 4 }}>
             <Card

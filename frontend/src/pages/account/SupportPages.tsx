@@ -252,7 +252,7 @@ export function TicketDetailPage() {
               p: 2,
               maxWidth: '85%',
               alignSelf: m.fromStaff === isAdmin ? 'flex-end' : 'flex-start',
-              bgcolor: m.fromStaff ? '#eef2ff' : 'white',
+              bgcolor: m.fromStaff ? '#ffe9f2' : 'white',
             }}
           >
             <Typography variant="body2" color="text.secondary">

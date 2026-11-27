@@ -22,7 +22,7 @@ export function setupApp(app: INestApplication) {
   app.useGlobalFilters(new HttpExceptionFilter());
 
   const doc = new DocumentBuilder()
-    .setTitle('Seguradora de Celular – API')
+    .setTitle('Insurtech – API')
     .setDescription(
       'Contrato da API do MVP. Valores monetários em centavos (inteiros), datas em ISO 8601 (UTC). ' +
         'Erros seguem o formato { statusCode, code, message, details?, path, timestamp }. ' +

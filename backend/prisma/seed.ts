@@ -202,7 +202,9 @@ async function main() {
     });
   }
   const coverageIds = Object.fromEntries(
-    (await prisma.coverage.findMany()).map((c) => [c.code, c.id]),
+    (await prisma.coverage.findMany()).map(
+      (c: { code: CoverageCode; id: string }) => [c.code, c.id],
+    ),
   );
 
   for (const p of PLANS) {

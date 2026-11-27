@@ -62,80 +62,94 @@ export function QuotePage() {
   const code = errorCode(mutation.error)
 
   return (
-    <Container maxWidth="sm" sx={{ py: 6 }}>
-      <Typography variant="h2" component="h1">
-        Cotação do seguro
-      </Typography>
-      <Typography color="text.secondary" sx={{ mt: 1 }}>
-        Informe o IMEI do celular para ver os planos e preços. Não é preciso ter conta.
-      </Typography>
-
-      <Card sx={{ mt: 4 }}>
-        <CardContent component="form" onSubmit={submit} noValidate>
-          <TextField
-            label="IMEI do aparelho"
-            value={maskImei(value)}
-            onChange={(e) => setValue(e.target.value)}
-            onBlur={() => setTouched(true)}
-            error={touched && !!localError}
-            helperText={touched && localError ? localError : '15 dígitos. Disque *#06# no celular para ver o seu IMEI.'}
-            slotProps={{
-              htmlInput: { inputMode: 'numeric', autoComplete: 'off', 'aria-describedby': 'dica-imei' },
-              input: {
-                startAdornment: (
-                  <InputAdornment position="start">
-                    <PhoneIcon aria-hidden />
-                  </InputAdornment>
-                ),
-              },
-            }}
-            autoFocus
-          />
-          <Button type="submit" variant="contained" size="large" fullWidth sx={{ mt: 3 }} disabled={mutation.isPending}>
-            {mutation.isPending ? 'Consultando aparelho…' : 'Ver planos'}
-          </Button>
-
-          {mutation.isError && (
-            <Alert
-              severity={code === 'IMEI_SERVICO_INDISPONIVEL' ? 'warning' : 'error'}
-              sx={{ mt: 3 }}
-              role="alert"
-              action={
-                code === 'IMEI_SERVICO_INDISPONIVEL' ? (
-                  <Button color="inherit" onClick={() => mutation.mutate()}>
-                    Tentar de novo
-                  </Button>
-                ) : undefined
-              }
-            >
-              {code && REJECTION_TITLE[code] && <AlertTitle>{REJECTION_TITLE[code]}</AlertTitle>}
-              {errorMessage(mutation.error)}
-            </Alert>
-          )}
-        </CardContent>
-      </Card>
-
-      <Box id="dica-imei" sx={{ mt: 3, p: 2, bgcolor: '#eef2ff', borderRadius: 2 }}>
-        <Typography sx={{ fontWeight: 600 }}>Como descobrir o IMEI?</Typography>
-        <Typography variant="body2" color="text.secondary">
-          Abra o discador, digite <strong>*#06#</strong> e o número aparece na tela. Também está em Configurações ›
-          Sobre o telefone e na caixa do aparelho. Se houver dois IMEIs, use o primeiro.
+    <Box sx={{ background: 'radial-gradient(circle at 90% 10%, #ffe1ee, transparent 35%)', minHeight: '70vh' }}>
+      <Container maxWidth="sm" sx={{ py: { xs: 7, md: 11 } }}>
+        <Typography sx={{ color: 'primary.main', fontSize: '.8rem', fontWeight: 800, letterSpacing: '.1em' }}>
+          COTAÇÃO ONLINE
         </Typography>
-      </Box>
+        <Typography variant="h2" component="h1" sx={{ mt: 1 }}>
+          Vamos proteger seu celular?
+        </Typography>
+        <Typography color="text.secondary" sx={{ mt: 2, fontSize: '1.08rem' }}>
+          Informe o IMEI para conhecer os planos e preços do seu aparelho. Você não precisa criar uma conta agora.
+        </Typography>
 
-      {last && (
-        <Alert
-          severity="info"
-          sx={{ mt: 3 }}
-          action={
-            <Button color="inherit" component={RouterLink} to={`/cotacao/${last}`}>
-              Retomar
+        <Card sx={{ mt: 4, boxShadow: '0 24px 55px rgba(57,36,79,.1)' }}>
+          <CardContent component="form" onSubmit={submit} noValidate sx={{ p: { xs: 3, sm: 4 } }}>
+            <TextField
+              label="IMEI do aparelho"
+              value={maskImei(value)}
+              onChange={(e) => setValue(e.target.value)}
+              onBlur={() => setTouched(true)}
+              error={touched && !!localError}
+              helperText={
+                touched && localError ? localError : '15 dígitos. Disque *#06# no celular para ver o seu IMEI.'
+              }
+              slotProps={{
+                htmlInput: { inputMode: 'numeric', autoComplete: 'off', 'aria-describedby': 'dica-imei' },
+                input: {
+                  startAdornment: (
+                    <InputAdornment position="start">
+                      <PhoneIcon aria-hidden />
+                    </InputAdornment>
+                  ),
+                },
+              }}
+              autoFocus
+            />
+            <Button
+              type="submit"
+              variant="contained"
+              size="large"
+              fullWidth
+              sx={{ mt: 3 }}
+              disabled={mutation.isPending}
+            >
+              {mutation.isPending ? 'Consultando aparelho…' : 'Ver planos'}
             </Button>
-          }
-        >
-          Você tem uma cotação salva neste navegador.
-        </Alert>
-      )}
-    </Container>
+
+            {mutation.isError && (
+              <Alert
+                severity={code === 'IMEI_SERVICO_INDISPONIVEL' ? 'warning' : 'error'}
+                sx={{ mt: 3 }}
+                role="alert"
+                action={
+                  code === 'IMEI_SERVICO_INDISPONIVEL' ? (
+                    <Button color="inherit" onClick={() => mutation.mutate()}>
+                      Tentar de novo
+                    </Button>
+                  ) : undefined
+                }
+              >
+                {code && REJECTION_TITLE[code] && <AlertTitle>{REJECTION_TITLE[code]}</AlertTitle>}
+                {errorMessage(mutation.error)}
+              </Alert>
+            )}
+          </CardContent>
+        </Card>
+
+        <Box id="dica-imei" sx={{ mt: 3, p: 3, bgcolor: '#ffe9f2', borderRadius: 4 }}>
+          <Typography sx={{ fontWeight: 600 }}>Como descobrir o IMEI?</Typography>
+          <Typography variant="body2" color="text.secondary">
+            Abra o discador, digite <strong>*#06#</strong> e o número aparece na tela. Também está em Configurações ›
+            Sobre o telefone e na caixa do aparelho. Se houver dois IMEIs, use o primeiro.
+          </Typography>
+        </Box>
+
+        {last && (
+          <Alert
+            severity="info"
+            sx={{ mt: 3 }}
+            action={
+              <Button color="inherit" component={RouterLink} to={`/cotacao/${last}`}>
+                Retomar
+              </Button>
+            }
+          >
+            Você tem uma cotação salva neste navegador.
+          </Alert>
+        )}
+      </Container>
+    </Box>
   )
 }

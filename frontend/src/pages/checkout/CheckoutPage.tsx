@@ -99,7 +99,7 @@ export function CheckoutPage() {
                   width: '100%',
                   mt: 1,
                   borderCollapse: 'collapse',
-                  '& td, & th': { py: 1, borderBottom: '1px solid #e5e7eb', textAlign: 'left' },
+                  '& td, & th': { py: 1, borderBottom: '1px solid #f0dce8', textAlign: 'left' },
                 }}
               >
                 <thead>

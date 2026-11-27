@@ -159,7 +159,9 @@ async function createClaim(
   n: number,
   decisionReason?: string,
 ) {
-  const pc = policy.plan.coverages.find((c) => c.coverage.code === type)!;
+  const pc = policy.plan.coverages.find(
+    (c: { coverage: { code: CoverageCode } }) => c.coverage.code === type,
+  )!;
   const opened = ago(3);
   const claim = await prisma.claim.create({
     data: {

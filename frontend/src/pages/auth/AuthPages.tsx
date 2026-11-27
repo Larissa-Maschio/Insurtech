@@ -27,21 +27,28 @@ import { LoginForm, loginSchema, RegisterForm, registerSchema, ResetForm, resetS
 function AuthCard({ title, subtitle, children }: { title: string; subtitle?: ReactNode; children: ReactNode }) {
   usePageTitle(title)
   return (
-    <Container maxWidth="sm" sx={{ py: 6 }}>
-      <Card>
-        <CardContent sx={{ p: { xs: 3, sm: 4 } }}>
-          <Typography variant="h3" component="h1">
-            {title}
-          </Typography>
-          {subtitle && (
-            <Typography color="text.secondary" sx={{ mt: 1 }}>
-              {subtitle}
+    <Box sx={{ minHeight: '72vh', background: 'radial-gradient(circle at 12% 20%, #ffe2ef, transparent 35%)' }}>
+      <Container maxWidth="sm" sx={{ py: { xs: 7, md: 11 } }}>
+        <Card sx={{ boxShadow: '0 24px 55px rgba(57,36,79,.1)' }}>
+          <CardContent sx={{ p: { xs: 3, sm: 5 } }}>
+            <Typography
+              sx={{ color: 'primary.main', fontSize: '.78rem', fontWeight: 800, letterSpacing: '.1em', mb: 1 }}
+            >
+              SUA ÁREA
             </Typography>
-          )}
-          <Box sx={{ mt: 3 }}>{children}</Box>
-        </CardContent>
-      </Card>
-    </Container>
+            <Typography variant="h3" component="h1">
+              {title}
+            </Typography>
+            {subtitle && (
+              <Typography color="text.secondary" sx={{ mt: 1 }}>
+                {subtitle}
+              </Typography>
+            )}
+            <Box sx={{ mt: 3 }}>{children}</Box>
+          </CardContent>
+        </Card>
+      </Container>
+    </Box>
   )
 }
 

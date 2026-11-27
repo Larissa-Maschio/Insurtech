@@ -53,7 +53,7 @@ export function EmptyState({
   action?: ReactNode
 }) {
   return (
-    <Paper variant="outlined" sx={{ p: 5, textAlign: 'center' }}>
+    <Paper variant="outlined" sx={{ p: { xs: 4, md: 6 }, textAlign: 'center', borderRadius: 5, bgcolor: '#fff' }}>
       <InboxOutlinedIcon sx={{ fontSize: 48, color: 'text.disabled' }} aria-hidden />
       <Typography variant="h5" sx={{ mt: 1 }}>
         {title}
@@ -78,7 +78,7 @@ export function StatusChip({ value }: { value: [string, 'default' | 'success' | 
 // eslint-disable-next-line react-refresh/only-export-components
 export function usePageTitle(title: string) {
   useEffect(() => {
-    document.title = `${title} | Seguradora de Celular`
+    document.title = `${title} | Insurtech`
   }, [title])
 }
 
@@ -86,7 +86,7 @@ export function PageHeader({ title, subtitle, action }: { title: string; subtitl
   usePageTitle(title)
   return (
     <Box
-      sx={{ display: 'flex', flexWrap: 'wrap', gap: 2, alignItems: 'flex-end', justifyContent: 'space-between', mb: 3 }}
+      sx={{ display: 'flex', flexWrap: 'wrap', gap: 2, alignItems: 'flex-end', justifyContent: 'space-between', mb: 4 }}
     >
       <Box>
         <Typography variant="h3" component="h1">

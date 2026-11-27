@@ -24,8 +24,7 @@ export class MailService {
   constructor(config: ConfigService) {
     const host = config.get<string>('SMTP_HOST');
     this.from =
-      config.get('MAIL_FROM') ??
-      'Seguradora de Celular <nao-responda@seguradora.local>';
+      config.get('MAIL_FROM') ?? 'Insurtech <nao-responda@seguradora.local>';
     this.frontendUrl = config.get('FRONTEND_URL') ?? 'http://localhost:5173';
     this.transporter =
       host && config.get('NODE_ENV') !== 'test'
@@ -47,12 +46,12 @@ export class MailService {
     cta?: { label: string; path: string },
   ) {
     const html = `
-      <div style="font-family:Arial,sans-serif;max-width:560px;margin:auto;color:#1f2937">
-        <h2 style="color:#4338ca">Seguradora de Celular</h2>
+      <div style="font-family:Arial,sans-serif;max-width:560px;margin:auto;color:#2e1c3e">
+        <h2 style="color:#d92f79">Insurtech</h2>
         ${bodyHtml}
         ${
           cta
-            ? `<p><a href="${this.frontendUrl}${cta.path}" style="background:#4338ca;color:#fff;padding:10px 16px;border-radius:6px;text-decoration:none">${cta.label}</a></p>`
+            ? `<p><a href="${this.frontendUrl}${cta.path}" style="background:#d92f79;color:#fff;padding:10px 16px;border-radius:6px;text-decoration:none">${cta.label}</a></p>`
             : ''
         }
         <p style="font-size:12px;color:#6b7280">Este é um e-mail automático, não responda.</p>

@@ -1,4 +1,4 @@
-# 📱 Insurtech – Seguradora de Celular (SaaS)
+# 📱 Insurtech – seguro de celular (SaaS)
 
 Plataforma de seguro de celular: o visitante **cota pelo IMEI**, cria a conta, **contrata com Pix ou cartão** (gateway em modo de testes), a assinatura **renova sozinha** todo mês e o cliente **aciona o seguro** pelo site, acompanhando a análise até o pagamento da franquia.
 
