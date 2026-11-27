@@ -156,6 +156,7 @@ export class ClaimsController {
       'Content-Type': doc.mimeType,
       'Content-Disposition': `inline; filename="${encodeURIComponent(doc.name)}"`,
       'X-Content-Type-Options': 'nosniff',
+      'Cache-Control': 'private, no-store',
     });
     return new StreamableFile(doc.stream);
   }

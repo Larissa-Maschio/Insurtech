@@ -141,6 +141,7 @@ Todas estão documentadas em [`backend/.env.example`](backend/.env.example). Pri
 - [Escopo do MVP](docs/escopo-mvp.md) · [Regras de negócio](docs/regras-de-negocio.md) · [User stories](docs/user-stories.md)
 - [DER](docs/der.md) · [Arquitetura e fluxos](docs/arquitetura.md) · [Documento do projeto](docs/documento-do-projeto.md)
 - Contrato da API: Swagger em `http://localhost:3000/api/docs`
+- [Implantação na Vercel](docs/vercel.md) (serviços, variáveis e limitações do ambiente de produção)
 
 ## Responsáveis
 

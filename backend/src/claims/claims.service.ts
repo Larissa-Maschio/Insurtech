@@ -14,7 +14,9 @@ import {
 } from '@prisma/client';
 import { randomUUID } from 'crypto';
 import { createReadStream, promises as fs } from 'fs';
-import { join, resolve } from 'path';
+import { isAbsolute, join, relative, resolve } from 'path';
+import { Readable } from 'stream';
+import { get, put } from '@vercel/blob';
 import { AuthUser } from '../auth/decorators';
 import { AppException, forbidden, notFound } from '../common/app-exception';
 import { ClockService } from '../common/clock.service';
@@ -111,6 +113,7 @@ export interface UploadedFile {
 @Injectable()
 export class ClaimsService implements PaymentHandler, OnModuleInit {
   private readonly uploadDir: string;
+  private readonly useBlob: boolean;
 
   constructor(
     private readonly prisma: PrismaService,
@@ -120,6 +123,7 @@ export class ClaimsService implements PaymentHandler, OnModuleInit {
     config: ConfigService,
   ) {
     this.uploadDir = resolve(config.get('UPLOAD_DIR') ?? './storage');
+    this.useBlob = Boolean(process.env.VERCEL);
   }
 
   onModuleInit() {
@@ -289,17 +293,28 @@ export class ClaimsService implements PaymentHandler, OnModuleInit {
     });
 
     const dir = join(this.uploadDir, 'claims', claim.id);
-    await fs.mkdir(dir, { recursive: true });
+    if (!this.useBlob) await fs.mkdir(dir, { recursive: true });
     for (const { file, type } of accepted) {
       const name = `${randomUUID()}.${type.ext}`;
-      await fs.writeFile(join(dir, name), file.buffer);
+      const path = `claims/${claim.id}/${name}`;
+      if (this.useBlob) {
+        await put(path, file.buffer, {
+          access: 'private',
+          contentType: type.mime,
+          addRandomSuffix: false,
+        });
+      } else {
+        await fs.writeFile(join(dir, name), file.buffer);
+      }
       await this.prisma.claimDocument.create({
         data: {
           claimId: claim.id,
           originalName: file.originalname.slice(0, 255),
           mimeType: type.mime,
           sizeBytes: file.size,
-          storagePath: join('claims', claim.id, name),
+          storagePath: this.useBlob
+            ? `blob:${path}`
+            : join('claims', claim.id, name),
         },
       });
     }
@@ -311,8 +326,23 @@ export class ClaimsService implements PaymentHandler, OnModuleInit {
     const claim = await this.findOwned(id, user);
     const doc = claim.documents.find((d) => d.id === docId);
     if (!doc) throw notFound('Documento');
+    if (doc.storagePath.startsWith('blob:')) {
+      const result = await get(doc.storagePath.slice('blob:'.length), {
+        access: 'private',
+      });
+      if (result?.statusCode !== 200) throw notFound('Documento');
+      return {
+        stream: Readable.fromWeb(
+          result.stream as unknown as import('stream/web').ReadableStream,
+        ),
+        mimeType: doc.mimeType,
+        name: doc.originalName,
+      };
+    }
     const full = resolve(this.uploadDir, doc.storagePath);
-    if (!full.startsWith(this.uploadDir)) throw forbidden();
+    const inside = relative(this.uploadDir, full);
+    if (!inside || inside.startsWith('..') || isAbsolute(inside))
+      throw forbidden();
     return {
       stream: createReadStream(full),
       mimeType: doc.mimeType,

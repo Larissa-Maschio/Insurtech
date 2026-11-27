@@ -7,6 +7,7 @@ import { AuthModule } from './auth/auth.module';
 import { ClaimsModule } from './claims/claims.module';
 import { ClockModule } from './common/clock.service';
 import { validateEnv } from './config/env.validation';
+import { CronModule } from './cron/cron.module';
 import { DevModule } from './dev/dev.module';
 import { HealthModule } from './health/health.module';
 import { InsuranceModule } from './insurance/insurance.module';
@@ -47,6 +48,7 @@ export class AppModule {
         PaymentsModule,
         InsuranceModule,
         ClaimsModule,
+        CronModule,
         PaymentActionsModule,
         SupportModule,
         ...(devToolsEnabled() ? [DevModule] : []),

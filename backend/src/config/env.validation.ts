@@ -45,7 +45,18 @@ class EnvVars {
 }
 
 export function validateEnv(config: Record<string, unknown>) {
-  const parsed = plainToInstance(EnvVars, config, {
+  // Os dois serviços compartilham o mesmo domínio público na Vercel.
+  // Uma URL explícita ainda prevalece quando há domínio próprio.
+  const vercelUrl =
+    typeof config.VERCEL_URL === 'string' && config.VERCEL_URL
+      ? `https://${config.VERCEL_URL}`
+      : undefined;
+  const resolved = {
+    ...config,
+    ...(vercelUrl && !config.FRONTEND_URL ? { FRONTEND_URL: vercelUrl } : {}),
+    ...(vercelUrl && !config.API_URL ? { API_URL: vercelUrl } : {}),
+  };
+  const parsed = plainToInstance(EnvVars, resolved, {
     enableImplicitConversion: true,
   });
   const errors = validateSync(parsed, { skipMissingProperties: false });
@@ -58,5 +69,5 @@ export function validateEnv(config: Record<string, unknown>) {
       .join('\n');
     throw new Error(`Variáveis de ambiente inválidas:\n${list}`);
   }
-  return { ...config, ...parsed };
+  return { ...resolved, ...parsed };
 }
